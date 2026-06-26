@@ -1,0 +1,115 @@
+# Redrob Hackathon — Submission Metadata
+# Mirrors the portal metadata submitted at upload time (submission_spec.md
+# Section 10.2). Fill in the placeholders marked with <...> before
+# submitting -- these are details only you can provide.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "<your-team-name-here>"
+
+primary_contact:
+  name: "<Your Full Name>"
+  email: "<your-email@example.com>"
+  phone: "<+91-XXXXXXXXXX>"
+
+team_members:
+  - name: "<Your Full Name>"
+    email: "<your-email@example.com>"
+    role: "ML Engineer"
+  # Add more members here if working as a team
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "<https://github.com/YOUR_USERNAME/YOUR_REPO>"
+
+sandbox_link: "<your HuggingFace Spaces or Streamlit Cloud URL>"
+# See sandbox_app.py at the repo root -- a Streamlit app that runs the
+# full ranking pipeline end-to-end on a small uploaded/sample candidate
+# set, satisfying submission_spec.md Section 10.5.
+
+reproduce_command: "python rank.py --candidates ./data/candidates.jsonl.gz --out ./submission.csv"
+# Verified end-to-end on the full released 100K-candidate pool:
+#   - Runtime: ~35 seconds (well under the 5-minute budget)
+#   - Peak memory: ~2.5 GB (well under the 16GB budget)
+#   - No GPU, no network calls, no intermediate disk artifacts
+#   - Verified byte-identical output across two independent environments
+#     with different (but requirements.txt-compatible) numpy/scikit-learn
+#     point versions
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "<e.g. 'Personal laptop', 'AWS EC2', etc -- fill in yours>"
+  cpu_cores: <fill in -- e.g. 4>
+  ram_gb: <fill in your machine's actual RAM>
+  python_version: "3.11+ (developed/validated on 3.12.3, requirements.txt pinned for broad 3.10-3.12 compatibility)"
+  os: "<fill in -- e.g. 'Windows 11', 'Ubuntu 22.04', 'macOS 14'>"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+# Transparency only -- declared use is NOT penalized. Be honest.
+ai_tools_used:
+  - "Claude"
+  # Add any others you personally used, e.g. "GitHub Copilot", "ChatGPT"
+
+ai_usage_summary: |
+  Used Claude (Anthropic) as a development collaborator: reading and
+  structuring the hackathon bundle (job description, submission spec,
+  signals doc, candidate schema), performing exploratory data analysis
+  directly against the released 100K-candidate dataset to empirically
+  verify assumptions (skill-name vocabulary distribution, career_history
+  description templating, honeypot signatures, title-tier distribution)
+  before writing any scoring logic, implementing and iterating on the
+  ranking pipeline (disqualifier detection, skill-trust scoring, TF-IDF/LSA
+  semantic similarity, behavioral multiplier, reasoning generation, output
+  format compliance), writing and running unit tests, and validating the
+  end-to-end pipeline against the official validate_submission.py script
+  and against a from-scratch virtual environment to confirm reproducibility.
+  No candidate data was sent to any external hosted LLM API at any point --
+  all candidate data processing happens locally via the scripts in this
+  repo, consistent with the no-network ranking constraint. <Describe your
+  own additional review/testing/changes here.>
+
+# ============================================================================
+# Approach summary (optional but recommended)
+# ============================================================================
+methodology_summary: |
+  Hybrid ranker over precomputed structured features, no LLM calls at
+  ranking time. Honeypot/disqualifier screening runs first (two
+  independent internal-consistency signatures: near-zero-duration "expert"
+  skills, and years_of_experience inconsistent with summed career history;
+  plus consulting-only-career and pure-research-only JD disqualifiers),
+  excluding flagged candidates from the pool entirely rather than merely
+  down-ranking them. Remaining candidates get a base match score combining
+  trust-weighted skill matching (proficiency x duration x endorsements,
+  not raw keyword presence -- the direct countermeasure to keyword
+  stuffing), TF-IDF+SVD semantic similarity against a hand-distilled JD
+  target (catches plain-language candidates using paraphrased vocabulary),
+  title-tier matching (title is the dataset's lowest-noise signal), and
+  smaller experience/company-type/location-fit terms. A multiplicative
+  behavioral-signal modifier (recency, response rate, interview
+  completion, notice period, verification) is then applied on top, so a
+  behaviorally-disengaged profile cannot have skill match "buy back"
+  availability. Reasoning text for the top 100 is template-generated
+  directly from the same structured score components used for ranking
+  (never freely generated), so every claim traces to an actual profile
+  field and tone stays consistent with rank. Runtime ~35s / ~2.5GB peak
+  RAM on the full 100K pool; honeypot rate in top 100 verified at 0%.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

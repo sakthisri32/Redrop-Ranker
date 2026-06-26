@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Large/derived data — keep the gzipped pool in the repo (52MB, under
+# GitHub's 100MB limit) but never commit the uncompressed 465MB version
+# or any submission artifacts produced during local runs.
+data/candidates.jsonl
+artifacts/*.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
