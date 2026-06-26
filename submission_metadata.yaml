@@ -6,17 +6,14 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "<your-team-name-here>"
+team_name: "cosmic coder"
 
 primary_contact:
-  name: "<Your Full Name>"
-  email: "<your-email@example.com>"
-  phone: "<+91-XXXXXXXXXX>"
+  name: "sakthisri"
+  email: "sakthisrit2@gmail.com"
+  
 
-team_members:
-  - name: "<Your Full Name>"
-    email: "<your-email@example.com>"
-    role: "ML Engineer"
+
   # Add more members here if working as a team
 
 # ============================================================================
